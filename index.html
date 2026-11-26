@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Creatives AOP 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a director-level AOP brief, the graphics desk of a financial paper
+   IDEA the operating plan sheet a business head signs: capacity, commitment, conditions
+   PICTURE one large trajectory chart from Aug 2026 actuals to Dec 2027 in both scenarios
+   COLOUR fastrr: warm off-white, night hero band, the violet ladder (deep, violet, soft, wash)
+   TYPE Inter Tight display + Inter text
+   LAYOUT night hero with title, placards and the trajectory; then full-width sections; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAFAF8,#15121D);--surf:light-dark(#FFFFFF,#1D1A2D);--sunk:light-dark(#F1F1EF,#26223A);--line:light-dark(#E7E5EE,#2E2A44);
+--ink:light-dark(#0E0D14,#FFFFFF);--mut:light-dark(#5A5960,#B9B5CC);--sub:light-dark(#6E6D74,#9A96B0);
+--deep:light-dark(#3B1FB0,#9B85FF);--vio:light-dark(#6D45FE,#7F5CFF);--soft:light-dark(#DACFF9,#4A3C86);--wash:light-dark(#EDE8FC,#241E3D);--acc:light-dark(#5B3FD0,#B4AADE);
+--pes:light-dark(#F28C28,#F5A35C);--pesw:light-dark(#FDEBD9,#3A2414);--ok:light-dark(#0F7A4A,#5BD69A);--okw:light-dark(#E3F4EB,#14301F);--warn:light-dark(#9A5B00,#F2B65C);--warnw:light-dark(#FBF0DC,#33260F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,Arial,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:68ch;margin-top:10px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);max-width:none;scrollbar-width:none}
+nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--wash);color:var(--deep);outline:none}
+nav .brand{color:var(--ink);font-family:'Inter Tight',Inter,Arial,sans-serif;font-weight:800;margin-right:8px}
+.hero{background:#15121D;color:#fff}
+.hero .lead{color:#B4AADE}
+.hero h1{max-width:20ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.kpi{display:block;text-decoration:none;color:inherit;background:#1D1A2D;border:1px solid #2E2A44;border-radius:14px;padding:16px 18px;transition:transform .2s,border-color .2s,background .2s}
+.kpi:hover,.kpi:focus-visible{transform:translateY(-3px);border-color:#7F5CFF;background:#241E3D;outline:none}
+.kpi b{display:block;font-family:'Inter Tight',Inter,Arial,sans-serif;font-size:clamp(22px,2vw,26px);letter-spacing:-.02em;line-height:1.15}
+.kpi span{font-size:13px;color:#B4AADE}
+.kpi.hot{background:#3B1FB0;border-color:#3B1FB0}
+.kpi.hot span{color:#DACFF9}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .fig{min-height:400px;margin-top:28px}
+svg text{font-family:Inter,Arial,sans-serif;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,Arial,sans-serif;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.hero .chip{background:#1D1A2D;border-color:#2E2A44;color:#fff}
+.chip i{width:18px;height:4px;border-radius:2px;display:inline-block}
+.chip[aria-pressed=false]{opacity:.45}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.team{display:grid;gap:10px;margin-top:20px}
+.tm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.tm .hc{width:56px;height:56px;border-radius:14px;background:var(--wash);color:var(--deep);display:grid;place-items:center;font:800 28px 'Inter Tight',Inter,Arial,sans-serif}
+.tm p{color:var(--mut);font-size:14px;margin-top:2px}
+.tm .tg{text-align:right}.tm .tg b{display:block;font:800 26px 'Inter Tight',Inter,Arial,sans-serif;white-space:nowrap}.tm .tg span{font-size:13px;color:var(--mut);white-space:nowrap}
+.tm.tot{background:var(--deep);border-color:var(--deep);color:#fff}.tm.tot p,.tm.tot .tg span{color:#DACFF9}.tm.tot .hc{background:#fff;color:var(--deep)}
+@media(max-width:600px){.tm{grid-template-columns:auto minmax(0,1fr)}.tm .tg{grid-column:1/-1;text-align:left}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;margin-top:28px;align-items:start}
+.cards{display:grid;gap:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.pl{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pl:hover{transform:translateY(-2px)}
+.pl[aria-pressed=true]{box-shadow:0 0 0 2px var(--vio)}.pl.pess[aria-pressed=true]{box-shadow:0 0 0 2px var(--pes)}
+.pl .tag{font-size:13px;font-weight:700;color:var(--acc)}
+.pl.pess{border-left:6px solid var(--pes)}.pl.pess .tag{color:light-dark(#B35F0E,#F5A35C)}.pl.opt{border-left:6px solid var(--vio)}
+.pl h3{margin:4px 0 12px}
+.rows{display:grid;grid-template-columns:auto auto;gap:6px 16px;font-size:15px}
+.rows dt{color:var(--mut)}.rows dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .big{font-family:'Inter Tight',Inter,Arial,sans-serif;font-size:24px;letter-spacing:-.02em}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+.panel h3{margin-bottom:4px}.panel .note{font-size:13px;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:700;padding:10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+tr.hl td{background:var(--wash)}
+.wrapt td{white-space:normal;vertical-align:top}.wrapt td:first-child{white-space:nowrap}
+.qbars{display:grid;gap:14px;margin-top:8px}
+.qrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.qrow .lab{font-weight:700;font-family:'Inter Tight'}
+.bar{height:22px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:13px;font-weight:700;white-space:nowrap;transition:width .8s cubic-bezier(.2,.8,.2,1);margin:3px 0}
+.bar.p{background:var(--pes);color:#1A1206}
+.bar.o{background:var(--vio);color:#fff}
+.bar.s{background:var(--deep);color:#fff}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:600 14px Inter,Arial,sans-serif;color:var(--mut);padding:8px 14px;min-height:40px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.ctrl label{display:block;font-weight:600;font-size:15px}
+.ctrl output{float:right;font-family:'Inter Tight',Inter,Arial,sans-serif;font-weight:700;color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--vio);height:40px}
+.sw{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--vio);margin-top:2px;flex:none}
+.sw small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.btn{font:600 14px Inter,Arial,sans-serif;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--vio)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+.stat b{display:block;font-family:'Inter Tight',Inter,Arial,sans-serif;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mut)}
+.stat.deep{background:var(--deep);border-color:var(--deep);color:#fff}.stat.deep span{color:#DACFF9}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-top:16px}
+.step{border-radius:12px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.step b{font-family:'Inter Tight',Inter,Arial,sans-serif;font-size:22px}.step span{font-size:13px;opacity:.85}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
+.deal{cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:transform .2s,border-color .2s}
+.deal:hover{transform:translateY(-3px);border-color:var(--vio)}
+.deal .more{display:none;color:var(--mut);font-size:15px}
+.deal[aria-expanded=true]{border-color:var(--vio);background:var(--wash)}
+.deal[aria-expanded=true] .more{display:block}
+.deal .hint{font-size:13px;color:var(--acc);font-weight:600;margin-top:auto}
+.art{height:64px;border-radius:10px;background:var(--wash);display:block}
+.checks{display:grid;gap:10px;margin-top:20px}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--okw);color:var(--ok)}.pill.fl{background:var(--warnw);color:var(--warn)}
+.chk p{color:var(--mut);font-size:15px;margin-top:2px}
+.reco{counter-reset:r;display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.reco li{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.reco b{display:block}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#15121D;color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .12s;max-width:260px;white-space:pre-line;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.stab{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}.stab:hover,.stab:focus-visible{transform:translateY(-3px);border-color:var(--vio);outline:none}.stab b{font-family:'Inter Tight',Inter,Arial,sans-serif;font-size:17px}.stab span{font-size:14px;color:var(--mut)}.stab b::after{content:' ↗';color:var(--acc)}
+table.click tr[data-href]{cursor:pointer}table.click tr[data-href]:hover td{background:var(--wash)}
+.btn.big{display:inline-flex;align-items:center;margin-top:16px;background:var(--deep);color:#fff;border-color:var(--deep);text-decoration:none;font-size:15px;padding:12px 20px}
+.src{font-size:13px;color:var(--sub);margin-top:12px}
+.alt{background:var(--sunk)}
+@keyframes rise{from{transform:scaleY(0)}}
+.g{transform-box:fill-box;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+.ln{animation:draw 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .fig{min-height:320px}.fig{min-height:300px}table{font-size:13px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a class="brand" href="#top">fastrr · AI Creatives</a>
+<a href="#today">Today</a><a href="#s1">Scenario 1</a><a href="#s2">Scenario 2</a><a href="#compare">Annual view</a><a href="#brands">New brands</a><a href="#team">Team &amp; hiring</a><a href="#deals">Deal types</a><a href="#checks">Checks</a><a href="#sheet">Calculation sheet</a><a href="#assume">Assumptions</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+<h1>AI Creatives 2027: commit <span id="h-commit">₹1.692 Cr</span>, build to ₹25L a month</h1>
+<p class="lead">AOP 2027 for the AI Creatives vertical. Scenario 1 keeps today’s nine sellers. Scenario 2 adds four dedicated Creative BDMs, a KAM and three creators, hired by 31 December 2026. Optimistic = 100% of target; pessimistic = 60% of optimistic.</p>
+<div class="kpis" id="kpis"></div>
+<p style="margin-top:14px"><a href="https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit" target="_blank" rel="noopener" style="color:#DACFF9;font-weight:600">Open the calculation in Google Sheets ↗</a></p>
+<div class="fig" id="f-hero" role="img" aria-label="Monthly revenue from August 2026 actuals to December 2027 in both scenarios"></div>
+<div class="legend" id="lg-hero"></div>
+</div></header>
+
+<section class="band" id="today"><div class="wrap">
+<h2>Revenue grew 3.9× in four months, to ₹7L in November</h2>
+<p class="lead">Last three months and the current month. Growth is healthy but slowing, which is why 2027 needs dedicated capacity rather than more cross-sell.</p>
+<div class="grid2">
+<div class="cards">
+<div class="card stat"><b>₹19.5L</b><span>Revenue, Aug–Nov 2026</span></div>
+<div class="card stat"><b>+162% → +17%</b><span>Month-on-month growth, Sep vs Nov</span></div>
+<div class="card stat deep"><b>₹7.0L</b><span>November 2026 (expected close): the base for 2027</span></div>
+</div>
+<div class="panel"><h3>Monthly revenue, ₹ lakh</h3><p class="note">Hover a bar for the month-on-month change</p><div class="fig" id="f-today"></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="s1"><div class="wrap">
+<h2 id="s1-h">Scenario 1: existing nine sellers deliver ₹1.08–1.8 Cr</h2>
+<p class="lead">Today’s nine sellers, with targets from January 2027. Click a case card to focus the charts on it.</p>
+<div class="team">
+<div class="card tm"><span class="hc">1</span><div><h3>Dedicated BDM selling AI Creatives</h3><p>AI Creatives is the only product</p></div><div class="tg"><b>₹3L</b><span>target / month</span></div></div>
+<div class="card tm"><span class="hc">8</span><div><h3>BDMs selling AI Creatives as an add-on product</h3><p>4 experienced + 4 newer Ads BDMs; Ads is their main product. The newer four move from ₹80K to ₹1.5L in January.</p></div><div class="tg"><b>₹1.5L</b><span>each / month · ₹12L total</span></div></div>
+<div class="card tm tot"><span class="hc">9</span><div><h3>Total current team</h3><p>₹3L + 8 × ₹1.5L</p></div><div class="tg"><b>₹15L</b><span>team target / month</span></div></div>
+</div>
+<div class="grid2">
+<div class="cards" id="pl-s1"></div>
+<div class="panel"><h3>Month on month, ₹ lakh</h3><p class="note">Pessimistic vs optimistic; dashed line is the ₹15L team target</p><div class="fig" id="f-s1"></div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Quarter by quarter</h3><div class="qbars" id="q-s1"></div><p class="note" style="margin:10px 0">Orange: pessimistic · Violet: optimistic</p></div>
+<div class="panel scroll"><table id="t-s1"></table></div>
+</div>
+</div></section>
+
+<section class="band" id="s2"><div class="wrap">
+<h2 id="s2-h">Scenario 2: adding four dedicated BDMs takes 2027 to ₹1.692–2.82 Cr</h2>
+<p class="lead">Existing team plus four dedicated Creative BDMs, ramping ₹50K, ₹1L, ₹1.5L and ₹2.5L from their fourth month. Total monthly target: ₹17L in January, ₹19L, ₹21L, then ₹25L from April.</p>
+<div class="grid2">
+<div class="cards" id="pl-s2"></div>
+<div class="panel"><h3>Month on month by contributor, ₹ lakh</h3><div class="seg" id="seg-s2" style="margin:8px 0 4px"><button data-v="pess">Pessimistic</button><button data-v="opt">Optimistic</button></div><div class="fig" id="f-s2"></div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Quarter by quarter</h3><div class="qbars" id="q-s2"></div><p class="note" style="margin:10px 0">Orange: pessimistic · Violet: optimistic</p></div>
+<div class="panel scroll"><table id="t-s2"></table></div>
+</div>
+</div></section>
+
+<section class="band alt" id="compare"><div class="wrap">
+<h2 id="cmp-h">Hiring adds ₹61.2L to ₹1.02 Cr to 2027 revenue</h2>
+<p class="lead">Annual revenue by scenario. The commitment we recommend is the pessimistic Scenario 2 figure; the optimistic figure is the opportunity.</p>
+<div class="panel" style="margin-top:24px;padding-bottom:18px"><div class="qbars" id="cmp"></div></div>
+<div class="stats" id="cmp-stats"></div>
+</div></section>
+
+<section class="band" id="brands"><div class="wrap">
+<h2>New brands from outside the fastrr ecosystem: 20% of revenue in January, 40% by December</h2>
+<p class="lead">Every BDM brings in brands that are not fastrr clients today, every month. The share of revenue from new brands rises in equal steps from 20% to 40% over 2027.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+<div class="seg" id="seg-nb1"><button data-v="s1">Scenario 1</button><button data-v="s2">Scenario 2</button></div>
+<div class="seg" id="seg-nb2"><button data-v="pess">Pessimistic</button><button data-v="opt">Optimistic</button></div>
+</div>
+<div class="grid2">
+<div class="cards" id="nb-stats"></div>
+<div class="panel"><h3>Revenue split, ₹ lakh</h3><p class="note">Deep: new brands · Light: existing fastrr ecosystem · Line: new-brand share</p><div class="fig" id="f-nb"></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="team"><div class="wrap">
+<h2>Eight additions by 31 December 2026 to run AI Creatives as its own vertical</h2>
+<p class="lead">Four dedicated Creative BDMs, one KAM and three creators. The KAM and creators are delivery and account-management roles and carry no sales target.</p>
+<div class="grid2">
+<div class="panel scroll"><h3 style="margin-bottom:8px">Final manpower structure, 2027</h3>
+<table><tr><th>Resource</th><th class="r">Existing</th><th class="r">Additional</th><th class="r">Total</th><th>Role</th></tr>
+<tr><td>Dedicated Creative BDMs</td><td class="r">1</td><td class="r"><b>4</b></td><td class="r">5</td><td>Sell AI Creatives only</td></tr>
+<tr><td>Ads BDMs</td><td class="r">8</td><td class="r">0</td><td class="r">8</td><td>Ads + AI Creatives, ₹1.5L each</td></tr>
+<tr><td>KAM</td><td class="r">0</td><td class="r"><b>1</b></td><td class="r">1</td><td>Accounts, retention, execution</td></tr>
+<tr><td>Creators / graphic artists</td><td class="r">0</td><td class="r"><b>3</b></td><td class="r">3</td><td>Delivery, 5 a day each</td></tr>
+<tr class="tot"><td>Total</td><td class="r">9</td><td class="r">8</td><td class="r">17</td><td></td></tr></table>
+<h3 style="margin:22px 0 8px">Consolidated monthly target, ₹ lakh</h3>
+<table><tr><th>Contributor</th><th class="r">Jan</th><th class="r">Feb</th><th class="r">Mar</th><th class="r">Apr on</th></tr>
+<tr><td>Existing Creative BDM</td><td class="r">3</td><td class="r">3</td><td class="r">3</td><td class="r">3</td></tr>
+<tr><td>4 experienced Ads BDMs</td><td class="r">6</td><td class="r">6</td><td class="r">6</td><td class="r">6</td></tr>
+<tr><td>4 new Ads BDMs</td><td class="r">6</td><td class="r">6</td><td class="r">6</td><td class="r">6</td></tr>
+<tr class="hl"><td>4 new dedicated Creative BDMs</td><td class="r">2</td><td class="r">4</td><td class="r">6</td><td class="r">10</td></tr>
+<tr class="tot"><td>Total</td><td class="r">17</td><td class="r">19</td><td class="r">21</td><td class="r">25</td></tr></table>
+</div>
+<div class="cards">
+<div class="panel" style="padding-bottom:18px"><h3>Ramp of each new dedicated BDM</h3><p class="note">Per BDM, with the 4-BDM total below</p>
+<div class="steps">
+<div class="step" style="height:70px;background:var(--soft);color:var(--deep);animation-delay:.05s"><b>₹50K</b><span>Month 1 · ₹2L</span></div>
+<div class="step" style="height:105px;background:color-mix(in srgb,var(--vio) 55%,var(--soft));animation-delay:.15s"><b>₹1L</b><span>Month 2 · ₹4L</span></div>
+<div class="step" style="height:140px;background:var(--vio);animation-delay:.25s"><b>₹1.5L</b><span>Month 3 · ₹6L</span></div>
+<div class="step" style="height:190px;background:var(--deep);animation-delay:.35s"><b>₹2.5L</b><span>Month 4 on · ₹10L</span></div>
+</div></div>
+<div class="panel" style="padding-bottom:18px"><h3>Delivery capacity</h3>
+<p style="margin-top:6px;color:var(--mut)">3 creators × 5 deliverables × 20 working days = <b style="color:var(--ink)">300 deliverables a month</b>.</p>
+<div class="stats" style="margin-top:12px"><div class="card stat"><b>₹8,333</b><span>Average revenue needed per deliverable at ₹25L</span></div><div class="card stat"><b>₹5,000</b><span>At ₹15L (pessimistic case)</span></div></div>
+<p class="note" style="margin-top:10px">Validate against the real mix of catalogue, static, video, brand film and short-drama work before committing to ₹25L a month.</p></div>
+<div class="panel" style="padding-bottom:18px"><h3>Timeline</h3>
+<table class="wrapt"><tr><td><b>By 31 Dec 2026</b></td><td>Offers closed for 4 BDMs; KAM and 3 creators allocated or hired</td></tr>
+<tr><td><b>Jan–Mar 2027</b></td><td>Months 1–3 of the ramp: ₹2L, ₹4L, ₹6L from the new BDMs</td></tr>
+<tr><td><b>Apr 2027 on</b></td><td>Full ramp: ₹25L monthly team target</td></tr></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="deals"><div class="wrap">
+<h2>Larger-ticket deals for enterprise and high-potential D2C brands</h2>
+<p class="lead">The BDM team will lead with bigger creative offerings to raise average deal size and revenue per client, instead of relying on small creative packages. Click a card for detail.</p>
+<div class="deals" id="deal-list"></div>
+</div></section>
+
+<section class="band alt" id="checks"><div class="wrap">
+<h2>The arithmetic is right; four points need a decision before the meeting</h2>
+<div class="grid2">
+<div><h3 style="margin-top:4px">Verified</h3><div class="checks" id="ok-list"></div></div>
+<div><h3 style="margin-top:4px">To decide or state clearly</h3><div class="checks" id="fl-list"></div></div>
+</div>
+<h3 style="margin-top:32px">How to present it</h3>
+<ol class="reco">
+<li><b>Lead with two numbers: ₹25L monthly capacity and a ₹1.692 Cr commitment.</b>Capacity is what the team can do at 100%; the AOP commitment is the pessimistic case at 60%. Keep ₹2.82 Cr as the opportunity.</li>
+<li><b>Show Scenario 1 and 2 side by side, not in sequence.</b>The decision is the gap between them: ₹61.2L to ₹1.02 Cr of 2027 revenue for 8 additions.</li>
+<li><b>Show a glide path from today’s ₹7L.</b>Turn on “Start from today’s run-rate” below: it keeps the same April-onward figures but makes January believable.</li>
+<li><b>Put the conditions on the approval slide.</b>Hires on schedule by 31 December, delivery mix validated against 300 deliverables, and the new-brand share tracked monthly per BDM.</li>
+</ol>
+</div></section>
+
+<section class="band alt" id="sheet"><div class="wrap">
+<h2>Every number comes from one Google Sheet</h2>
+<p class="lead">The sheet holds the full calculation as formulas: assumptions, Scenario 1 and Scenario 2 month by month with targets, pessimistic and optimistic revenue, quarters, and charts. Click any row or tab below to open it.</p>
+<div class="tabs" id="sheet-tabs">
+<a class="card stab" href="https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit#gid=3" target="_blank" rel="noopener"><b>Summary</b><span>FY and December totals, monthly comparison, charts</span></a>
+<a class="card stab" href="https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit#gid=0" target="_blank" rel="noopener"><b>Assumptions</b><span>Team, targets, ramp, 60% rule, new-brand share, delivery</span></a>
+<a class="card stab" href="https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit#gid=1" target="_blank" rel="noopener"><b>Scenario 1 – Current team</b><span>9 sellers, Jan–Dec 2027, targets and revenue</span></a>
+<a class="card stab" href="https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit#gid=2" target="_blank" rel="noopener"><b>Scenario 2 – With new hires</b><span>Existing team + 4 new BDMs, ramp, revenue</span></a>
+</div>
+<div class="panel scroll" style="margin-top:16px;padding:0"><table id="t-sheet" class="click"></table></div>
+<p class="src">Opens in Google Sheets. The sheet is in Yaman Arora’s Drive; share it with viewers before the meeting.</p>
+<a class="btn big" href="https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit" target="_blank" rel="noopener">Open the Google Sheet</a>
+</div></section>
+<section class="band" id="assume"><div class="wrap">
+<h2>Adjust the assumptions and every chart updates</h2>
+<p class="lead">Defaults are the AOP model: optimistic 100% of target, pessimistic 60% of optimistic, the new BDM ramp from January, no glide path.</p>
+<div class="ctrl card">
+<div><label for="r-p">Pessimistic achievement <output id="o-p">60%</output></label><input type="range" id="r-p" min="40" max="100" step="5" value="60"></div>
+<div><label for="r-o">Optimistic achievement <output id="o-o">100%</output></label><input type="range" id="r-o" min="75" max="120" step="5" value="100"></div>
+<label class="sw" for="c-g"><input type="checkbox" id="c-g"><span>Start from today’s run-rate<small>Existing team climbs from November’s 47% of target to the chosen level by March</small></span></label>
+<label class="sw" for="c-d"><input type="checkbox" id="c-d"><span>Onboard new BDMs in Jan–Feb<small>Their ramp starts in March instead of January, as in the original manpower mail</small></span></label>
+<div><button class="btn" id="b-reset" type="button">Reset to AOP model</button></div>
+</div>
+<p class="src">Model: monthly revenue = monthly target × achievement %. Existing team target ₹15L; new BDM targets per the ramp. ₹ lakh, excluding GST. November 2026 is the expected close. Internal planning scenarios, not guidance.</p>
+</div></section>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ACT=[['Aug',1.8],['Sep',4.71],['Oct',5.98],['Nov',7.0]];
+const RAMP=[0.5,1,1.5,2.5],EX=15,NOW=7;
+const D={pess:60,opt:100,glide:false,delay:false};
+const S={...D,c1:'both',c2:'opt',nb1:'s2',nb2:'pess',hero:{a:1,s1p:1,s1o:1,s2p:1,s2o:1}};
+const $=id=>document.getElementById(id);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const Q=a=>[0,3,6,9].map(i=>a[i]+a[i+1]+a[i+2]);
+const r2=v=>Math.round(v*100)/100;
+const L=v=>'₹'+r2(v).toLocaleString('en-IN')+'L';
+const CR=v=>'₹'+parseFloat((v/100).toFixed(3))+' Cr';
+const BIG=v=>v>=100?CR(v):L(v);
+const RNG=(a,b)=>a>=100&&b>=100?'₹'+parseFloat((a/100).toFixed(3))+'–'+parseFloat((b/100).toFixed(3))+' Cr':BIG(a)+'–'+BIG(b);
+const PAL={l:{'--line':'#E7E5EE','--sub':'#6E6D74','--ink':'#0E0D14','--surf':'#FFFFFF','--soft':'#DACFF9','--vio':'#6D45FE','--deep':'#3B1FB0','--pes':'#F28C28'},d:{'--line':'#2E2A44','--sub':'#9A96B0','--ink':'#FFFFFF','--surf':'#1D1A2D','--soft':'#4A3C86','--vio':'#7F5CFF','--deep':'#9B85FF','--pes':'#F5A35C'}};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const css=n=>PAL[isDark()?'d':'l'][n];
+const hireT=i=>{const k=S.delay?i-2:i;return k<0?0:4*RAMP[Math.min(k,3)]};
+const att=(p,i)=>{if(!S.glide||i>=3)return p;const st=NOW/EX*100;return st+(p-st)*(i+1)/3};
+let R;
+function calc(){R={};for(const c of['pess','opt']){const p=S[c];const s1=M.map((_,i)=>EX*att(p,i)/100);const h=M.map((_,i)=>hireT(i)*p/100);R[c]={s1,h,s2:s1.map((v,i)=>v+h[i])}}R.t2=M.map((_,i)=>EX+hireT(i));R.share=M.map((_,i)=>20+20*i/11)}
+function step(max){for(const s of[1,2,5,10,20,25,50,100,200])if(max/s<=6)return s;return 500}
+const figs=[];
+function fig(id,fn){const el=$(id);const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(W)el.innerHTML=fn(W,H)};el._d=draw;new ResizeObserver(draw).observe(el);figs.push(el)}
+function axis(W,H,m,max,fmt){const s=step(max);let o='';for(let v=0;v<=max+1e-9;v+=s){const y=m.t+(H-m.t-m.b)*(1-v/max);o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${css('--line')}"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" fill="${css('--sub')}">${fmt?fmt(v):'₹'+v+'L'}</text>`}return o}
+function niceMax(v){const s=step(v*1.15);return Math.ceil(v*1.15/s)*s}
+
+/* hero line chart */
+const HS=[['a','Actual 2026','--ink',''],['s1p','Scenario 1 · pessimistic','--soft','6 5'],['s1o','Scenario 1 · optimistic','--vio','6 5'],['s2p','Scenario 2 · pessimistic','--vio',''],['s2o','Scenario 2 · optimistic','--deep','']];
+function heroDraw(W,H){
+ const dark=true;const m={l:52,r:96,t:20,b:34};const n=16,iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const vals={a:ACT.map(x=>x[1]),s1p:[NOW,...R.pess.s1],s1o:[NOW,...R.opt.s1],s2p:[NOW,...R.pess.s2],s2o:[NOW,...R.opt.s2]};
+ const max=niceMax(Math.max(26,...vals.s2o));const x=i=>m.l+iw*i/(n-1),y=v=>m.t+ih*(1-v/max);
+ const col={a:'#FFFFFF',s1p:'#F6B26B',s1o:'#B4AADE',s2p:'#F28C28',s2o:'#DACFF9'};
+ let o='';const s=step(max);for(let v=0;v<=max;v+=s){o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2E2A44"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" fill="#9A96B0">₹${v}L</text>`}
+ const labs=['Aug ’26','Sep','Oct','Nov',...M.map((mm,i)=>i==0?'Jan ’27':mm)];
+ labs.forEach((l,i)=>{if(W<620&&i%2&&i!=3)return;o+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" fill="#9A96B0">${l}</text>`});
+ o+=`<rect x="${x(3.5)}" y="${m.t}" width="${x(15)-x(3.5)}" height="${ih}" fill="#FFFFFF" opacity=".03"/>`;
+ o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(20)}" y2="${y(20)}" stroke="#E0115F" stroke-dasharray="4 4" opacity=".8"/><text x="${m.l+8}" y="${y(20)-8}" fill="#FF8AB3" style="paint-order:stroke;stroke:#15121D;stroke-width:4px">₹20L vision</text>`;
+ const ends=[];
+ HS.forEach(([k,name,,dash])=>{if(!S.hero[k])return;const v=vals[k];const off=k=='a'?0:3;const pts=v.map((vv,i)=>[x(i+off),y(vv)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  o+=`<path class="ln" d="${d}" fill="none" stroke="${col[k]}" stroke-width="${k[2]=='o'||k=='a'?3.5:3}" stroke-dasharray="${dash||len}" style="--len:${dash?0:len}" stroke-linejoin="round"/>`;
+  v.forEach((vv,i)=>{const lab=k=='a'?ACT[i][0]+' 2026':M[i-1]+' 2027';if(k!='a'&&i==0)return;o+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${k=='a'?5:3.5}" fill="${col[k]}" data-tip="${name}\n${lab}: ${L(vv)}"/><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="12" fill="transparent" data-tip="${name}\n${lab}: ${L(vv)}"/>`});
+  v.forEach((vv,i)=>{const below=k=='s1p'||(k=='s2p'&&Math.abs(vv-vals.s1o[i])<.01);if(k!='a'&&i==0)return;if(i==v.length-1&&k!='a')return;if(W<700&&k!='a'&&i%2==0)return;o+=`<text x="${pts[i][0]}" y="${pts[i][1]+(below?20:-10)}" text-anchor="middle" fill="${col[k]}" font-weight="700" style="font-size:12px;paint-order:stroke;stroke:#15121D;stroke-width:4px">${r2(vv)}</text>`});
+  if(k!='a')ends.push([pts.at(-1)[1],L(v.at(-1)),col[k]])});
+ ends.sort((a,b)=>a[0]-b[0]);for(let i=1;i<ends.length;i++)if(ends[i][0]-ends[i-1][0]<16)ends[i][0]=ends[i-1][0]+16;
+ ends.forEach(e=>o+=`<text x="${W-m.r+10}" y="${e[0]+4}" fill="${e[2]}" font-weight="700" style="font-size:14px">${e[1]}</text>`);
+ return `<svg viewBox="0 0 ${W} ${H}">${o}</svg>`}
+function heroLegend(){const col={a:'#FFFFFF',s1p:'#F6B26B',s1o:'#B4AADE',s2p:'#F28C28',s2o:'#DACFF9'};$('lg-hero').innerHTML=HS.map(([k,n,,d])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.hero[k]}"><i style="background:${col[k]};${d?'background:repeating-linear-gradient(90deg,'+col[k]+' 0 5px,transparent 5px 8px)':''}"></i>${n}</button>`).join('')}
+
+/* column chart: grouped or stacked */
+function cols(W,H,{groups,stack,ref,refName,hl,labels}){
+ const m={l:52,r:10,t:26,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,n=labels.length;
+ const tot=labels.map((_,i)=>stack?sum(groups.map(g=>g.v[i])):Math.max(...groups.map(g=>g.v[i])));
+ const max=niceMax(Math.max(...tot,ref?Math.max(...ref):0));const y=v=>m.t+ih*(1-v/max);const bw=iw/n;
+ let o=axis(W,H,m,max);
+ labels.forEach((l,i)=>{const x0=m.l+i*bw;if(!(W<460&&i%2))o+=`<text x="${x0+bw/2}" y="${H-10}" text-anchor="middle" fill="${css('--sub')}">${l}</text>`;
+  if(stack){let c=0;const w=bw*.62;groups.forEach((g,gi)=>{const v=g.v[i];const yy=y(c+v),h=y(c)-yy;o+=`<rect class="g" style="animation-delay:${i*30}ms" x="${x0+(bw-w)/2}" y="${yy}" width="${w}" height="${Math.max(h,0)}" rx="${gi==groups.length-1?4:0}" fill="${g.c}" data-tip="${l} 2027\n${g.n}: ${L(v)}\nTotal: ${L(tot[i])}"/>`;if(h>18&&bw>30)o+=`<text x="${x0+bw/2}" y="${yy+h/2+4}" text-anchor="middle" fill="${g.t||'#fff'}" font-weight="600" style="font-size:11px">${r2(v)}</text>`;c+=v});
+   if(bw>38)o+=`<text x="${x0+bw/2}" y="${y(tot[i])-8}" text-anchor="middle" fill="${css('--ink')}" font-weight="700">${r2(tot[i])}</text>`}
+  else{const gw=bw*.72/groups.length;groups.forEach((g,gi)=>{const v=g.v[i],yy=y(v);const dim=hl&&hl!=g.k?.35:1;o+=`<rect class="g" style="animation-delay:${i*30}ms;opacity:${dim}" x="${x0+bw*.14+gi*gw}" y="${yy}" width="${gw-2}" height="${y(0)-yy}" rx="3" fill="${g.c}" data-tip="${l} 2027 · ${g.n}\n${L(v)}"/>`});
+   groups.forEach((g,gi)=>{if(bw<34&&hl&&hl!=g.k)return;o+=`<text x="${x0+bw*.14+gi*gw+(gw-2)/2}" y="${y(g.v[i])-6}" text-anchor="middle" fill="${css('--ink')}" font-weight="700" style="font-size:${bw<60?11:12}px;opacity:${hl&&hl!=g.k?.5:1}">${r2(g.v[i])}</text>`})}});
+ if(ref){const pts=ref.map((v,i)=>`${i?'L':'M'}${m.l+i*bw+4} ${y(v)}H${m.l+(i+1)*bw-4}`).join('');o+=`<path d="${pts}" fill="none" stroke="${css('--ink')}" stroke-width="2" stroke-dasharray="5 4"/><line x1="${W-m.r-150}" x2="${W-m.r-126}" y1="10" y2="10" stroke="${css('--ink')}" stroke-width="2" stroke-dasharray="5 4"/><text x="${W-m.r-120}" y="14" fill="${css('--ink')}" font-weight="600">${refName}</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}">${o}</svg>`}
+
+function todayDraw(W,H){const m={l:52,r:10,t:30,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,max=8,bw=iw/4,y=v=>m.t+ih*(1-v/max);let o=axis(W,H,m,max);
+ ACT.forEach(([l,v],i)=>{const x0=m.l+i*bw+bw*.18,w=bw*.64,g=i?Math.round((v/ACT[i-1][1]-1)*100):null;o+=`<rect class="g" style="animation-delay:${i*90}ms" x="${x0}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="6" fill="${i==3?css('--vio'):css('--soft')}" data-tip="${l} 2026${i==3?' (expected)':''}: ${L(v)}${g!==null?'\nvs previous month: +'+g+'%':''}"/><text x="${x0+w/2}" y="${y(v)-10}" text-anchor="middle" font-weight="700" fill="${css('--ink')}" style="font-size:15px">${L(v)}</text><text x="${x0+w/2}" y="${H-10}" text-anchor="middle" fill="${css('--sub')}">${l}${i==3?' (exp.)':''}</text>`;if(g!==null&&w>60)o+=`<text x="${x0+w/2}" y="${y(v)+22}" text-anchor="middle" fill="${i==3?'#fff':css('--deep')}" font-weight="600">+${g}%</text>`});return `<svg viewBox="0 0 ${W} ${H}">${o}</svg>`}
+
+function nbDraw(W,H){const sc=S.nb1,c=S.nb2;const rev=R[c][sc];const nb=rev.map((v,i)=>v*R.share[i]/100),eco=rev.map((v,i)=>v-nb[i]);
+ let svg=cols(W,H,{labels:M,stack:true,groups:[{n:'New brands',v:nb,c:css('--deep')},{n:'Existing fastrr ecosystem',v:eco,c:css('--soft'),t:css('--deep')}]});
+ const m={l:52,r:10,t:26,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,bw=iw/12;const y=p=>m.t+ih*(1-p/100);
+ const pts=R.share.map((p,i)=>`${i?'L':'M'}${m.l+i*bw+bw/2} ${y(p)}`).join('');
+ const add=`<path d="${pts}" fill="none" stroke="#E0115F" stroke-width="2.5"/>`+[0,11].map(i=>`<circle cx="${m.l+i*bw+bw/2}" cy="${y(R.share[i])}" r="4" fill="#E0115F"/><text x="${m.l+i*bw+bw/2+(i?-8:8)}" y="${y(R.share[i])-10}" text-anchor="${i?'end':'start'}" fill="#E0115F" font-weight="700" style="paint-order:stroke;stroke:${css('--surf')};stroke-width:4px">${Math.round(R.share[i])}% new brands</text>`).join('');
+ return svg.replace('</svg>',add+'</svg>')}
+
+function placards(sc){const out=[];for(const c of['pess','opt']){const v=R[c][sc],q=Q(v),sel=S.c1==c&&sc=='s1'||sc=='s2'&&S.c2==c;
+ const flat=!S.glide;const rows=sc=='s1'?[[flat?'Every month, Jan–Dec':'Each month, Apr–Dec',L(v[11])],[flat?'Each quarter, Q1–Q4':'Each quarter, Q2–Q4',L(q[3])],['December run-rate',L(v[11])],['Full year 2027',BIG(sum(v))]]:[['January',L(v[0])],['April onwards',L(v[11])],['Q1',L(q[0])],['Q2, Q3, Q4 each',L(q[3])],['FY 2027',BIG(sum(v))]];
+ out.push(`<button class="card pl ${c}" data-sc="${sc}" data-c="${c}" aria-pressed="${sel}"><span class="tag">${c=='pess'?'Pessimistic · '+S.pess+'% of target':'Optimistic · '+S.opt+'% of target'}</span><h3>${c=='pess'?'Conservative case':'Full-target case'}</h3><dl class="rows">${rows.map((r,i)=>`<dt>${r[0]}</dt><dd class="${i==rows.length-1?'big':''}">${r[1]}</dd>`).join('')}</dl></button>`)}return out.join('')}
+function qbars(sc){const p=Q(R.pess[sc]),o=Q(R.opt[sc]),max=Math.max(...o,...p);return['Q1','Q2','Q3','Q4'].map((l,i)=>`<div class="qrow"><span class="lab">${l}</span><div><div class="bar p" style="width:${p[i]/max*100}%" data-tip="${l} pessimistic: ${L(p[i])}">${L(p[i])}</div><div class="bar o" style="width:${o[i]/max*100}%" data-tip="${l} optimistic: ${L(o[i])}">${L(o[i])}</div></div></div>`).join('')}
+function table(sc){const tgt=sc=='s1'?M.map(()=>EX):R.t2;const row=(n,a,cls='')=>`<tr class="${cls}"><td>${n}</td>${a.map(v=>`<td class="r">${r2(v)}</td>`).join('')}<td class="r"><b>${r2(sum(a))}</b></td></tr>`;
+ let h=`<tr><th>₹ lakh</th>${M.map(m=>`<th class="r">${m}</th>`).join('')}<th class="r">FY27</th></tr>`+row('Total target',tgt);
+ if(sc=='s2'){h+=row('· existing team target',M.map(()=>EX))+row('· new BDMs target',M.map((_,i)=>hireT(i)))}
+ return h+row('Pessimistic',R.pess[sc],'tot')+row('Optimistic',R.opt[sc],'hl')}
+
+const DEALS=[['Brand films','Hero films for launches, campaigns and brand stories.','Enterprise and fast-growing D2C brands with a campaign or launch calendar. One film is a single large ticket rather than many small assets.','#3B1FB0'],
+['SKU catalogue','Catalogue videos, 360° views and statics produced at scale across a range.','D2C brands with large or seasonal catalogues. Volume per brand lifts revenue per client and makes repeat orders likely.','#6D45FE'],
+['Short drama series','Episodic AI micro-dramas that carry a brand through a storyline.','Brands investing in social and retention content. A series is a multi-episode commitment, so deal size and duration are both larger.','#8F6BFF'],
+['Influencer + AI creatives','Creator-led content combined with AI production for reach and speed.','Brands already spending on influencers. Bundling AI production raises ticket size and opens the brand to the wider fastrr stack.','#B9A6FF']];
+function deals(){$('deal-list').innerHTML=DEALS.map((d,i)=>`<button class="card deal" aria-expanded="false" data-i="${i}"><span class="art" style="background:linear-gradient(135deg,${d[3]},color-mix(in srgb,${d[3]} 30%,#EDE8FC))"></span><h3>${d[0]}</h3><p style="color:var(--mut)">${d[1]}</p><p class="more">${d[2]}</p><span class="hint">Who we sell it to</span></button>`).join('')}
+
+const OK=[['Existing team target ₹15L a month','₹3L + 4 × ₹1.5L + 4 × ₹1.5L = ₹15L.'],['Scenario 1: ₹9L and ₹15L a month','₹27L and ₹45L a quarter; ₹1.08 Cr and ₹1.80 Cr for the year.'],['Scenario 2 monthly targets','₹17L, ₹19L, ₹21L, then ₹25L; at 60%: ₹10.2L, ₹11.4L, ₹12.6L, then ₹15L.'],['Scenario 2 quarters and year','Q1 ₹34.2L / ₹57L; Q2–Q4 ₹45L / ₹75L each; FY ₹1.692 Cr / ₹2.82 Cr.'],['Headcount','9 existing + 8 additional = 17.'],['Same numbers in the Google Sheet','Every figure here is a formula in the linked sheet.']];
+const FL=[['The January step-up','Revenue goes from ₹7L in November to ₹9–17L in January. Today’s team delivers 47% of the new ₹15L target, so even the 60% case assumes improvement. Show a glide path (toggle below) if asked.'],['The pessimistic case stays below ₹20L','Scenario 2 at 60% peaks at ₹15L. ₹20L a month needs 80% achievement on the ₹25L target. Phrase the vision as “₹20L+ at 80% achievement”.'],['KAM: existing or new?','The manpower mail listed one existing KAM; the final table counts the KAM as an additional hire. Pick one so the approval ask is exact.'],['Onboarding vs ramp','The mail kept January–February for onboarding, but the ramp earns ₹2L in January. If onboarding runs two months, FY drops by about ₹12–20L (toggle below).'],['Delivery capacity','At ₹25L a month each of the 300 deliverables must bring about ₹8,333. Validate the mix of catalogue, static, video, brand film and drama work before committing.']];
+function checks(){$('ok-list').innerHTML=OK.map(c=>`<div class="card chk"><span class="pill ok">Correct</span><div><b>${c[0]}</b><p>${c[1]}</p></div></div>`).join('');$('fl-list').innerHTML=FL.map(c=>`<div class="card chk"><span class="pill fl">Decide</span><div><b>${c[0]}</b><p>${c[1]}</p></div></div>`).join('')}
+
+function render(){calc();const s1p=sum(R.pess.s1),s1o=sum(R.opt.s1),s2p=sum(R.pess.s2),s2o=sum(R.opt.s2);
+ $('h-commit').textContent=BIG(s2p);
+ $('kpis').innerHTML=[['#today','₹7.0L','Today, November 2026'],['#s1',RNG(s1p,s1o),'Scenario 1 · FY 2027'],['#s2',RNG(s2p,s2o),'Scenario 2 · FY 2027','hot'],['#team','₹25L','Monthly capacity from April'],['#brands','20% → 40%','Revenue from new brands']].map(k=>`<a class="kpi ${k[3]||''}" href="${k[0]}"><b>${k[1]}</b><span>${k[2]}</span></a>`).join('');
+ $('s1-h').textContent=`Scenario 1: existing nine sellers deliver ${RNG(s1p,s1o)}`;
+ $('s2-h').textContent=`Scenario 2: adding four dedicated BDMs takes 2027 to ${RNG(s2p,s2o)}`;
+ $('cmp-h').textContent=`Hiring adds ${BIG(s2p-s1p)} to ${BIG(s2o-s1o)} to 2027 revenue`;
+ $('pl-s1').innerHTML=placards('s1');$('pl-s2').innerHTML=placards('s2');
+ $('q-s1').innerHTML=qbars('s1');$('q-s2').innerHTML=qbars('s2');
+ $('t-s1').innerHTML=table('s1');$('t-s2').innerHTML=table('s2');
+ const A=[['Scenario 1 · pessimistic',s1p,'p'],['Scenario 1 · optimistic',s1o,'o'],['Scenario 2 · pessimistic',s2p,'s'],['Scenario 2 · optimistic',s2o,'s']],mx=Math.max(...A.map(a=>a[1]));
+ $('cmp').innerHTML=A.map(a=>`<div class="qrow" style="grid-template-columns:minmax(120px,210px) minmax(0,1fr)"><span class="lab" style="font-family:Inter;font-weight:600;font-size:14px">${a[0]}</span><div class="bar ${a[2]}" style="width:${a[1]/mx*100}%;height:34px" data-tip="${a[0]}: ${BIG(a[1])}">${BIG(a[1])}</div></div>`).join('');
+ $('cmp-stats').innerHTML=[['+'+BIG(s2p-s1p),'Added by hiring, pessimistic'],['+'+BIG(s2o-s1o),'Added by hiring, optimistic'],[BIG(s2p),'Recommended AOP commitment','deep'],[BIG(s2o),'Optimistic opportunity']].map(s=>`<div class="card stat ${s[2]||''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ const rev=R[S.nb2][S.nb1],nb=rev.map((v,i)=>v*R.share[i]/100),bdm=S.nb1=='s1'?9:13;
+ $('nb-stats').innerHTML=[[L(nb[0]),'From new brands in January (20%)'],[L(nb[11]),'From new brands in December (40%)'],[BIG(sum(nb)),'New-brand revenue, FY 2027','deep'],['₹'+Math.round(nb[11]/bdm*100)+'K','Per BDM per month in December ('+bdm+' BDMs)']].map(s=>`<div class="card stat ${s[2]||''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ for(const [id,v] of [['seg-s2',S.c2],['seg-nb1',S.nb1],['seg-nb2',S.nb2]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+ const SH='https://docs.google.com/spreadsheets/d/1I-PAU285c_jJ4NAjG7VmB90j0nsL3w22Zu1nsJ45tWQ/edit';const tr=(n,a,g,cls='')=>`<tr class="${cls}" data-href="${SH}#gid=${g}" tabindex="0"><td>${n}</td>${a.map(v=>`<td class="r">${r2(v)}</td>`).join('')}<td class="r"><b>${r2(sum(a))}</b></td></tr>`;
+ $('t-sheet').innerHTML=`<tr><th>₹ lakh, 2027 · click a row to open its tab</th>${M.map(m=>`<th class="r">${m}</th>`).join('')}<th class="r">FY</th></tr>`+tr('Scenario 1 · target',M.map(()=>EX),1)+tr('Scenario 1 · pessimistic',R.pess.s1,1)+tr('Scenario 1 · optimistic',R.opt.s1,1,'hl')+tr('Scenario 2 · new BDMs target',M.map((_,i)=>hireT(i)),2)+tr('Scenario 2 · total target',R.t2,2)+tr('Scenario 2 · pessimistic',R.pess.s2,2)+tr('Scenario 2 · optimistic',R.opt.s2,2,'hl');
+ heroLegend();figs.forEach(f=>f._d())}
+
+fig('f-hero',heroDraw);fig('f-today',todayDraw);
+fig('f-s1',(W,H)=>cols(W,H,{labels:M,hl:S.c1=='both'?null:S.c1,ref:M.map(()=>EX),refName:'₹15L target',groups:[{k:'pess',n:'Pessimistic',v:R.pess.s1,c:css('--pes')},{k:'opt',n:'Optimistic',v:R.opt.s1,c:css('--vio')}]}));
+fig('f-s2',(W,H)=>{const c=S.c2;return cols(W,H,{labels:M,stack:true,ref:R.t2,refName:'Total target',groups:[{n:'Existing team (9 sellers)',v:R[c].s1,c:c=='pess'?css('--pes'):css('--soft'),t:c=='pess'?'#1A1206':css('--deep')},{n:'4 new dedicated BDMs',v:R[c].h,c:css('--deep')}]})});
+fig('f-nb',nbDraw);
+deals();checks();render();
+
+document.addEventListener('click',e=>{const row=e.target.closest('tr[data-href]');if(row){const a=document.createElement('a');a.href=row.dataset.href;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.k){S.hero[t.dataset.k]=S.hero[t.dataset.k]?0:1;heroLegend();$('f-hero')._d();return}
+ if(t.classList.contains('pl')){if(t.dataset.sc=='s1')S.c1=S.c1==t.dataset.c?'both':t.dataset.c;else S.c2=t.dataset.c;render();return}
+ const seg=t.closest('.seg');if(seg){const v=t.dataset.v;if(seg.id=='seg-s2')S.c2=v;if(seg.id=='seg-nb1')S.nb1=v;if(seg.id=='seg-nb2')S.nb2=v;render();return}
+ if(t.classList.contains('deal')){t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')=='true'?'false':'true');return}
+ if(t.id=='b-reset'){Object.assign(S,D);sync();render()}});
+function sync(){$('r-p').value=S.pess;$('r-o').value=S.opt;$('c-g').checked=S.glide;$('c-d').checked=S.delay;$('o-p').textContent=S.pess+'%';$('o-o').textContent=S.opt+'%'}
+$('r-p').addEventListener('input',e=>{S.pess=+e.target.value;if(S.pess>S.opt){S.opt=S.pess}sync();render()});
+$('r-o').addEventListener('input',e=>{S.opt=+e.target.value;if(S.opt<S.pess){S.pess=S.opt}sync();render()});
+$('c-g').addEventListener('change',e=>{S.glide=e.target.checked;render()});
+$('c-d').addEventListener('change',e=>{S.delay=e.target.checked;render()});
+document.addEventListener('keydown',e=>{const row=e.target.closest&&e.target.closest('tr[data-href]');if(row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();row.click()}});
+const tip=$('tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.textContent=t.getAttribute('data-tip');const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-h-12;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+16;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>figs.forEach(f=>f._d()));
+new MutationObserver(()=>figs.forEach(f=>f._d())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
